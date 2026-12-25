@@ -165,6 +165,9 @@ def cmd_render(a, job=None):
 
 def cmd_auto(a):
     job = job_dir_for(a.video, a.name)
+    beside = Path(a.video).with_suffix(".words.json")      # word times you already have, like the ones of the test clip
+    if beside.exists() and not (job / "words.json").exists():
+        shutil.copyfile(beside, job / "words.json")
     if not (job / "words.json").exists():
         cmd_transcribe(a, job)
     cmd_cut(a, job)
