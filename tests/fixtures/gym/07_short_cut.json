@@ -1,0 +1,23 @@
+[
+ {
+  "sec": "HOOK",
+  "file": "GYM_1.mp4",
+  "src_in": 0,
+  "src_out": 14,
+  "cropx": 0.45
+ },
+ {
+  "sec": "P1",
+  "file": "GYM_2.mp4",
+  "src_in": 0,
+  "src_out": 13,
+  "cropx": 0.45
+ },
+ {
+  "sec": "P2",
+  "file": "GYM_3.mp4",
+  "src_in": 2,
+  "src_out": 18,
+  "cropx": 0.8
+ }
+]

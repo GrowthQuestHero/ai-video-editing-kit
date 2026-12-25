@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+/my_brand/*
+!/my_brand/README.md
+/audio/*
+!/audio/README.md
+/models/
+/work/
+/tests/out/
+/revoice/look
+node_modules/
+.venv/

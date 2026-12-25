@@ -1,0 +1,17 @@
+// Round steel gauge on a small foot. set(needle 0..1, small window text)
+import * as T from 'three'
+import { paint, speckle } from '../studio/tools.js'
+export function gauge({ title = 'SORENESS', marks = ['LOW', 'HIGH'], windows = ['DAY 0', 'DAY 1', 'DAY 2'] } = {}) {
+  const G = new T.Group(), D = new T.Group(); D.position.y = 1.62; G.add(D); const lathe = p => new T.LatheGeometry(p.map(a => new T.Vector2(...a)), 128).rotateX(Math.PI / 2), add = (g, m, z = 0, to = D) => { const o = new T.Mesh(g, m); o.position.z = z; o.castShadow = o.receiveShadow = true; to.add(o); return o }
+  const steel = new T.MeshStandardMaterial({ color: 0xc6c9ce, metalness: 1, roughness: .24 }), dark = new T.MeshStandardMaterial({ color: 0x1b1c1f, roughness: .55 })
+  add(lathe([[0, -.42], [1.22, -.42], [1.30, -.36], [1.30, .10], [1.36, .13], [1.38, .20], [1.34, .27], [1.25, .28], [1.18, .22], [1.16, .06]]), steel)
+  const A0 = Math.PI * 1.22, A1 = -Math.PI * .22, face = paint(1024, 1024, (g, w) => { const c = w / 2, R = c * .97; g.fillStyle = '#ece9e1'; g.fillRect(0, 0, w, w); speckle(g, w, w, 9000, 7, 170, 230, 3, .3); const arc = (a, b, col, lw, r) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.arc(c, c, r, -a, -b); g.stroke() }, an = k => A0 + (A1 - A0) * k
+    arc(an(0), an(.38), '#3f9d57', 58, R * .80); arc(an(.38), an(.68), '#e6b325', 58, R * .80); arc(an(.68), an(1), '#cf1e22', 58, R * .80)
+    for (let i = 0; i <= 40; i++) { const a = -an(i / 40), big = i % 5 === 0; g.strokeStyle = '#17181a'; g.lineWidth = big ? 9 : 4; g.beginPath(); g.moveTo(c + Math.cos(a) * R * .87, c + Math.sin(a) * R * .87); g.lineTo(c + Math.cos(a) * R * (big ? .70 : .77), c + Math.sin(a) * R * (big ? .70 : .77)); g.stroke() }
+    g.fillStyle = '#17181a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 74px KitFont, sans-serif'; g.fillText(title, c, c * .62); g.font = '900 44px KitFont, sans-serif'; g.fillText(marks[0], c * .60, c * 1.70); g.fillText(marks[1], c * 1.40, c * 1.70) })
+  add(new T.CircleGeometry(1.17, 96), new T.MeshStandardMaterial({ map: face, roughness: .6 }), .07)
+  const win = windows.map(t => paint(512, 224, (g, w, h) => { g.fillStyle = '#111214'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '900 128px KitFont, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + 8) })), wm = new T.MeshStandardMaterial({ map: win[0], roughness: .4 }), frame = add(new T.BoxGeometry(.80, .39, .05), steel, .085); frame.position.y = -.52; const pane = add(new T.PlaneGeometry(.72, .315), wm, .113); pane.position.y = -.52
+  const N = new T.Group(); N.position.z = .16; D.add(N); const s = new T.Shape(); [[-.24, .045], [.0, .05], [.90, .010], [.90, -.010], [0, -.05], [-.24, -.045]].forEach((p, i) => i ? s.lineTo(...p) : s.moveTo(...p)); add(new T.ExtrudeGeometry(s, { depth: .022, bevelEnabled: true, bevelSize: .006, bevelThickness: .006 }), new T.MeshStandardMaterial({ color: 0x141517, roughness: .4 }), 0, N); add(new T.CylinderGeometry(.115, .13, .09, 48).rotateX(Math.PI / 2), steel, .02, N)
+  const foot = add(new T.CylinderGeometry(.13, .13, .5, 48), steel, -.1, G); foot.position.y = .26; const base = add(new T.CylinderGeometry(.62, .68, .12, 96), dark, -.1, G); base.position.y = .06
+  G.set = (k, i) => { N.rotation.z = A0 + (A1 - A0) * k; wm.map = win[i] }; G.tip = k => { const a = A0 + (A1 - A0) * k; return [Math.cos(a) * .9, 1.62 + Math.sin(a) * .9, .22] }; G.set(0, 0); return G
+}

@@ -1,0 +1,55 @@
+[
+ {
+  "clip_start": 0,
+  "clip_end": 0,
+  "picture": "A",
+  "treatment": "AR",
+  "zoom": "push",
+  "graphics": [
+   {
+    "type": "gymtitle",
+    "lines": [
+     "PRE-WORKOUT",
+     "CARDIO"
+    ],
+    "t0": 0.1,
+    "t1": 3
+   },
+   {
+    "type": "gymtag",
+    "text": "WARM-UP",
+    "t0": 3.2
+   }
+  ]
+ },
+ {
+  "clip_start": 1,
+  "clip_end": 1,
+  "picture": "A",
+  "treatment": "AR",
+  "zoom": "",
+  "graphics": [
+   {
+    "type": "gymtag",
+    "text": "SPIN BIKE"
+   }
+  ]
+ },
+ {
+  "clip_start": 2,
+  "clip_end": 2,
+  "picture": "A",
+  "treatment": "AR",
+  "zoom": "push",
+  "graphics": [
+   {
+    "type": "gymcap",
+    "lines": [
+     "BEFORE",
+     "THE GYM"
+    ],
+    "t0": 1
+   }
+  ]
+ }
+]

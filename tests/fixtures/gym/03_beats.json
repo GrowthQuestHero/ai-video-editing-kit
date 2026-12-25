@@ -1,0 +1,60 @@
+[
+ {
+  "clip_start": 0,
+  "clip_end": 0,
+  "picture": "A",
+  "treatment": "AR+CAP",
+  "zoom": "push",
+  "graphics": [
+   {
+    "type": "gymtitle",
+    "lines": [
+     "MY PRE-WORKOUT",
+     "+ CARDIO DAY"
+    ],
+    "t0": 0.2,
+    "t1": 3.4
+   },
+   {
+    "type": "gymtag",
+    "text": "01 WARM-UP",
+    "t0": 3.6
+   }
+  ]
+ },
+ {
+  "clip_start": 1,
+  "clip_end": 1,
+  "picture": "A",
+  "treatment": "AR+SIDE",
+  "zoom": "punch",
+  "graphics": [
+   {
+    "type": "gymtag",
+    "text": "02 SPIN BIKE"
+   }
+  ]
+ },
+ {
+  "clip_start": 2,
+  "clip_end": 2,
+  "picture": "A",
+  "treatment": "AR+CAP",
+  "zoom": "push",
+  "graphics": [
+   {
+    "type": "gymtag",
+    "text": "03 STAIR CLIMBER",
+    "t1": 6
+   },
+   {
+    "type": "gymcap",
+    "lines": [
+     "BEFORE THE GYM"
+    ],
+    "t0": 7,
+    "t1": 14
+   }
+  ]
+ }
+]

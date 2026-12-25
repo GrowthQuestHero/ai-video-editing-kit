@@ -1,0 +1,14 @@
+{
+ "music": [
+  {
+   "file": "test_music.wav",
+   "from": 0,
+   "to": 43,
+   "start": 20,
+   "level_lufs": -16
+  }
+ ],
+ "sfx": [],
+ "gaps": [],
+ "duck_db": 12
+}

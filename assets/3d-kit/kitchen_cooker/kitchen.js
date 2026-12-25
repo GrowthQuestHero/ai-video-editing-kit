@@ -1,0 +1,35 @@
+// A Nepali home kitchen: painted wall, tile band, steel plates in a rack, steel boxes, brass water pots, window with hills, red gas cylinder, granite counter.
+// kitchen() builds it once. Counter top at y = 0, floor at GY, the man stands behind the counter (z about -0.55).
+import {T,V,world,GY,std,mesh,group,cyl,roundedBox,canvasTex,speckle,rand,setPlace,pi,sin,cos,mix,tube} from 'kit'
+const lathe=(p,m,at,g,s=48)=>mesh(new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),s),m,at,g)
+export const STEELW=std({color:0xdfe4e8,metalness:.95,roughness:.24,side:T.DoubleSide}),BRASS=std({color:0xd9a441,metalness:.95,roughness:.27,side:T.DoubleSide})
+export function thali(r=.135){const g=new T.Group();lathe([[0,0],[r*.86,0],[r*.93,.004],[r,.020],[r*1.01,.021],[r*.95,.003],[r*.87,-.0015],[0,-.0015]],STEELW,[0,0,0],g,72);return g}
+export function kitchen({wall='#1f8f86',tile='#e9e3d2'}={}){setPlace('room');const G=group(world)
+ const fl=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8f4a33';g.fillRect(0,0,w,h);for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.fillStyle=`rgba(${rand()<.5?'0,0,0':'255,200,160'},${rand()*.12})`;g.fillRect(x*128+3,y*128+3,122,122)}g.strokeStyle='rgba(40,20,12,.6)';g.lineWidth=5;for(let i=0;i<=4;i++){g.strokeRect(i*128,-9,0,600);g.strokeRect(-9,i*128,600,0)}});fl.repeat.set(4,4);const f=mesh(new T.PlaneGeometry(6,6),std({map:fl,roughness:.5}),[0,GY,-.4],G,false);f.rotation.x=-pi/2
+ const paint=canvasTex(1024,1024,(g,w,h)=>{g.fillStyle=wall;g.fillRect(0,0,w,h);speckle(g,w,h,24000,.05,30,230);for(let i=0;i<60;i++){const x=rand()*w,y=rand()*h,r=60+rand()*160,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${rand()<.5?'0,0,0':'255,255,255'},.045)`);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,w,h)}}),pm=std({map:paint,roughness:.88})
+ mesh(new T.PlaneGeometry(6,3.3),pm,[0,GY+1.65,-1.35],G,false);for(const s of [-1,1]){const m=mesh(new T.PlaneGeometry(6,3.3),pm,[s*1.75,GY+1.65,0],G,false);m.rotation.y=-s*pi/2}
+ const tt=canvasTex(1024,512,(g,w,h)=>{g.fillStyle=tile;g.fillRect(0,0,w,h);for(let y=0;y<4;y++)for(let x=0;x<8;x++){g.fillStyle=`rgba(${rand()<.5?'120,90,40':'255,255,255'},${rand()*.12})`;g.fillRect(x*128,y*128,128,128);if((x+y)%4==1){g.strokeStyle='rgba(31,120,112,.75)';g.lineWidth=5;g.beginPath();for(let a=0;a<=32;a++){const t=a/32*2*pi,r=30+12*cos(4*t);g.lineTo(x*128+64+r*cos(t),y*128+64+r*sin(t))}g.stroke();g.fillStyle='rgba(214,120,50,.8)';g.beginPath();g.arc(x*128+64,y*128+64,8,0,7);g.fill()}}g.strokeStyle='rgba(150,140,120,.9)';g.lineWidth=5;for(let i=0;i<=8;i++)g.strokeRect(i*128,-9,0,600);for(let i=0;i<=4;i++)g.strokeRect(-9,i*128,1100,0)});tt.repeat.set(2.5,1)
+ mesh(new T.PlaneGeometry(3.5,.70),std({map:tt,roughness:.28}),[0,.30,-1.340],G,false)
+ // back counter with things on it
+ const wood=std({color:0x8b5a34,roughness:.6}),gran=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a3f3a';g.fillRect(0,0,w,h);speckle(g,w,h,30000,.55,20,190)});gran.repeat.set(4,1.3);const granM=std({map:gran,roughness:.24})
+ mesh(roundedBox(3.5,.04,.42,.008),granM,[0,-.05,-1.14],G);mesh(new T.BoxGeometry(3.5,.86,.38),std({color:0xe8e1d0,roughness:.6}),[0,-.50,-1.15],G,false)
+ // shelf with steel boxes, spice jars, brass
+ const shelf=(x,y,w)=>{mesh(new T.BoxGeometry(w,.025,.22),wood,[x,y,-1.24],G);for(const s of [-1,1])mesh(new T.BoxGeometry(.02,.10,.18),wood,[x+s*w*.42,y-.06,-1.25],G)}
+ const dabba=(x,y,r,h)=>{lathe([[0,0],[r,0],[r,h*.80],[r*1.03,h*.80],[r*1.03,h*.97],[r*.96,h],[0,h]],STEELW,[x,y,-1.23],G);mesh(new T.SphereGeometry(r*.14,12,8),STEELW,[x,y+h+r*.08,-1.23],G)}
+ const jar=(x,y,c)=>{mesh(cyl(.036,.036,.085,28),std({color:c,roughness:.5}),[x,y+.0425,-1.22],G);mesh(cyl(.038,.038,.10,28),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.22,roughness:.05,depthWrite:false}),[x,y+.050,-1.22],G,false);mesh(cyl(.039,.039,.022,28),std({color:0xc8372c,roughness:.45}),[x,y+.110,-1.22],G)}
+ shelf(.72,.80,1.10);let X=.26;for(const [r,h] of [[.075,.19],[.066,.165],[.058,.14],[.05,.115]]){dabba(X+r,.813,r,h);X+=2*r+.022}
+ for(const [i,c] of [0xd98a1c,0xb3261e,0x7a5a2c,0xe5c53a,0x5a6b2e].entries())jar(.86+i*.086,.813,c)
+ shelf(.72,1.16,1.10);const kar=(x,y,s,m)=>lathe([[0,0],[.045,0],[.050,.008],[.036,.020],[.060,.050],[.078,.090],[.070,.130],[.038,.165],[.034,.190],[.056,.215],[.052,.218],[.030,.192]].map(a=>a.map(v=>v*s)),m,[x,y,-1.23],G);kar(.36,1.173,1.05,BRASS);kar(.55,1.173,.85,BRASS);kar(.72,1.173,.95,STEELW);dabba(.90,1.173,.075,.17);dabba(1.07,1.173,.065,.15)
+ // plate rack on the left: thalis standing on edge
+ const rk=group(G,[-.78,.56,-1.27]),rod=std({color:0xc3cad0,metalness:.9,roughness:.3});for(const y of [0,.36])for(const z of [0,.10])mesh(new T.CylinderGeometry(.006,.006,.92,10),rod,[0,y,z],rk).rotation.z=pi/2;for(const s of [-1,1])for(const z of [0,.10])mesh(cyl(.006,.006,.78,10),rod,[s*.46,.33,z],rk)
+ for(const y of [0,.36])for(let i=0;i<(y?6:7);i++){const p=thali(y?.105:.125);p.position.set(-.36+i*(y?.145:.118),y+(y?.115:.135),.045);p.rotation.set(pi/2-.10,0,.0);p.rotateZ(i*.7);p.rotation.y=.30;rk.add(p)}
+ // window with green hills and a white peak
+ const wn=group(G,[.03,.98,-1.345]),white=std({color:0xf3efe6,roughness:.5});const v=canvasTex(384,448,(g,a,b)=>{const q=g.createLinearGradient(0,0,0,b);q.addColorStop(0,'#6fb4ee');q.addColorStop(.6,'#dff0fb');g.fillStyle=q;g.fillRect(0,0,a,b);g.filter='blur(2px)';const P=(c,L)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,b);L.forEach(p=>g.lineTo(p[0]*a,p[1]*b));g.lineTo(a,b);g.fill()};P('#f7fbff',[[0,.52],[.18,.40],[.30,.47],[.52,.25],[.66,.42],[.80,.36],[1,.50]]);P('#8fa9c4',[[0,.60],[.25,.50],[.5,.58],[.75,.49],[1,.58]]);P('#4f8a55',[[0,.70],[.3,.60],[.6,.70],[1,.62]]);P('#2f6e3a',[[0,.84],[.35,.76],[.7,.86],[1,.78]])});mesh(new T.PlaneGeometry(.44,.56),new T.MeshBasicMaterial({map:v,color:0xf0f0f0}),[0,0,.004],wn,false);for(const [a,b,x,y] of [[.52,.045,0,.29],[.52,.045,0,-.29],[.045,.62,-.24,0],[.045,.62,.24,0],[.022,.56,0,0]])mesh(new T.BoxGeometry(a,b,.05),white,[x,y,.02],wn,false)
+ // things on the back counter
+ kar(-.42,-.03,1.15,BRASS);dabba(-.22,-.03,.07,.17);for(const [i,c] of [0xc98b3f,0xc4934f,0xb9824a,0xcf9a57].entries()){const m=mesh(new T.SphereGeometry(.036,20,14),std({color:c,roughness:.75}),[.38+(i%2)*.062+(i>1?.03:0),.005+(i>1?.040:0),-1.10+(i%2)*.02],G);m.scale.set(1.15,.85,.95)}
+ mesh(cyl(.075,.075,.012,32),wood,[.42,-.024,-1.10],G)
+ // red gas cylinder on the floor, right side
+ const cy=group(G,[1.12,GY,-.62]),red=std({color:0xc3271f,roughness:.42,metalness:.2});lathe([[0,.02],[.12,.02],[.155,.06],[.160,.12],[.160,.44],[.150,.50],[.11,.55],[.05,.575],[0,.578]],red,[0,0,0],cy);lathe([[.10,.555],[.112,.555],[.112,.66],[.10,.66],[.10,.555]],red,[0,0,0],cy);mesh(cyl(.02,.024,.06,20),BRASS,[0,.60,0],cy)
+ // front counter
+ const c=group(G);mesh(roundedBox(1.9,.045,.62,.010),granM,[0,-.0225,0],c);const cr=std({color:0xe8e1d0,roughness:.55});for(let i=0;i<4;i++){mesh(roundedBox(.455,.80,.02,.006),cr,[-.70+i*.467,-.50,.28],c);mesh(cyl(.006,.006,.14,12),STEELW,[-.70+i*.467+(i%2?-.17:.17),-.24,.302],c)}mesh(new T.BoxGeometry(1.86,.86,.52),std({color:0x3a3d40,roughness:.9}),[0,-.49,0],c)
+ return G}

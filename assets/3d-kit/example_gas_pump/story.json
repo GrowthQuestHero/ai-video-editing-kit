@@ -1,0 +1,26 @@
+{
+ "topic": "Gas pump",
+ "slug": "gas-pump-example",
+ "started": "",
+ "script": "His tank is full, and the pump stops, by itself. He's still squeezing! So how does it know? There's no sensor. Just this tiny hole. While he fills up, rushing fuel sucks air through it, up a thin tube in the nozzle. Then the fuel rises, and covers the hole. No air can get in, so the suction lifts a rubber disc instead. The disc frees a latch, and a spring slams the valve shut. That click he heard? One tiny hole, running out of air.",
+ "recording": null,
+ "voice": "am_michael",
+ "hook": "HOW DOES|IT *KNOW?*",
+ "hook_at": [[668, 318, 100], [786, 296, 78]],
+ "yellow": ["tank", "full", "stops", "itself", "squeezing", "know", "no sensor", "tiny hole", "fills up", "fuel", "air", "thin tube", "rises", "covers", "suction", "rubber disc", "latch", "spring", "shut", "click"],
+ "shots": [
+  ["hook", 0], ["jolt", "and the pump", 0.1], ["brim", "by itself"], ["squeeze", "he's still"], ["lift", "so how"], ["inspect", "there's no"], ["tip", "just this"], ["fill", "while he"],
+  ["air", "rushing fuel"], ["tube", "up a", -0.15], ["rise", "then the"], ["cover", "and covers"], ["block", "no air"], ["suck", "so the"], ["disc", "rubber disc"], ["latch", "the disc"],
+  ["spring", "and a spring"], ["slam", "slams the", 0.2], ["heard", "that click"], ["show", "one tiny"], ["air2", "running out"]
+ ],
+ "arrows": {"tip": "tiny hole", "air": "sucks air", "cover": "covers", "show": ["tiny hole#2", 0.2], "air2": "of air"},
+ "clicks": [0.93, ["shut>", 0.06]],
+ "big": ["lift", "air", "suck", "slam", "show"],
+ "sounds": [
+  ["riser", 0, null, -17], ["bubbles_loop", 0, 0.88, -27], ["click_soft", ["he's still", 0.2], null, -19], ["click_soft", ["he's still", 0.63], null, -19],
+  ["liquid_loop", "shot:fill", "shut>", -32], ["air_loop", "shot:air", "covers", -40], ["bubbles_loop", "shot:air", "covers", -31], ["whoosh_slow", ["covers", -0.3], null, -18], ["bloop", "the hole", null, -18],
+  ["creak", "lifts a", null, -26], ["tick", "frees a", null, -17], ["ping", "a latch", null, -26], ["ring", "a spring", null, -29], ["liquid_loop", "shot:air2", "end", -32], ["bubbles_loop", "shot:air2", "air#3", -30], ["bloop", "air#3", null, -17]
+ ],
+ "pauses": {"valve shut": 0.3},
+ "cover": {"words": ["WHY", "THIS", "HOLE?"]}
+}

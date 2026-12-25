@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,-1,0,1,11,5,5,40,40,40,1
+Style: Hook,Inter Black,126,&H00FFFFFF,&H00FFFFFF,&H00100A3C,&H00000000,0,0,0,0,100,100,-1,0,1,5,0,5,40,40,40,1
+Style: Box,Inter Black,20,&H001C14E2,&H00FFFFFF,&H00FFFFFF,&H70000000,0,0,0,0,100,100,0,0,1,9,6,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.72,Cap,,0,0,0,,{\an5\pos(540,1410)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}PRESSURE\N{\1c&HFFFFFF&}COOKER
+Dialogue: 1,0:00:00.72,0:00:01.28,Cap,,0,0,0,,{\an5\pos(540,1410)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}LE {\1c&H00D4FF&}SITI
+Dialogue: 1,0:00:01.28,0:00:02.09,Cap,,0,0,0,,{\an5\pos(540,1235)\fs136\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}KINA\N{\1c&HFFFFFF&}BAJAUCHHA?
+Dialogue: 1,0:00:02.09,0:00:02.63,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}KHANA\N{\1c&HFFFFFF&}PAKYO
+Dialogue: 1,0:00:02.63,0:00:03.35,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}BHANERA?
+Dialogue: 1,0:00:03.35,0:00:03.86,Cap,,0,0,0,,{\an5\pos(540,1235)\fs172\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}HOINA.
+Dialogue: 1,0:00:03.86,0:00:04.37,Cap,,0,0,0,,{\an5\pos(540,1235)\fs144\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}BHITRA {\1c&HFFFFFF&}PANI
+Dialogue: 1,0:00:04.37,0:00:04.98,Cap,,0,0,0,,{\an5\pos(540,1235)\fs145\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}UMLINCHHA,
+Dialogue: 1,0:00:04.98,0:00:05.63,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}RA {\1c&HFFFFFF&}STEAM
+Dialogue: 1,0:00:05.63,0:00:06.15,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}BANCHHA.
+Dialogue: 1,0:00:06.15,0:00:06.78,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}TARA {\1c&HFFFFFF&}LID
+Dialogue: 1,0:00:06.78,0:00:07.37,Cap,,0,0,0,,{\an5\pos(540,1235)\fs152\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}BAND {\1c&HFFFFFF&}CHHA.
+Dialogue: 1,0:00:07.37,0:00:07.88,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}RA\N{\1c&H00D4FF&}PRESSURE
+Dialogue: 1,0:00:07.88,0:00:08.67,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}PANI\N{\1c&HFFFFFF&}BADHCHHA.
+Dialogue: 1,0:00:08.67,0:00:09.63,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}RA {\1c&HFFFFFF&}NISKINE\N{\1c&HFFFFFF&}BATO?
+Dialogue: 1,0:00:09.63,0:00:10.67,Cap,,0,0,0,,{\an5\pos(540,1235)\fs145\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}YO\N{\1c&HFFFFFF&}SANO {\1c&HFFFFFF&}PWAL.
+Dialogue: 1,0:00:10.67,0:00:11.03,Cap,,0,0,0,,{\an5\pos(540,1235)\fs172\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}RA {\1c&HFFFFFF&}TYO
+Dialogue: 1,0:00:11.03,0:00:11.71,Cap,,0,0,0,,{\an5\pos(540,1235)\fs139\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}PWAL {\1c&HFFFFFF&}MATHI
+Dialogue: 1,0:00:11.71,0:00:12.41,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}EUTA {\1c&HFFFFFF&}SANO
+Dialogue: 1,0:00:12.41,0:00:13.07,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}WEIGHT.
+Dialogue: 1,0:00:13.07,0:00:13.86,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}PRESSURE\N{\1c&HFFFFFF&}PUGYO?
+Dialogue: 1,0:00:13.86,0:00:14.38,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}PRESSURE\N{\1c&HFFFFFF&}LE
+Dialogue: 1,0:00:14.38,0:00:15.26,Cap,,0,0,0,,{\an5\pos(540,1235)\fs143\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}WEIGHT\N{\1c&HFFFFFF&}UCHALCHHA.
+Dialogue: 1,0:00:16.54,0:00:17.32,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}STEAM\N{\1c&HFFFFFF&}NISKYO,
+Dialogue: 1,0:00:17.32,0:00:18.50,Cap,,0,0,0,,{\an5\pos(540,1235)\fs144\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}WEIGHT\N{\1c&HFFFFFF&}FERI {\1c&HFFFFFF&}BASYO.
+Dialogue: 1,0:00:18.50,0:00:19.20,Cap,,0,0,0,,{\an5\pos(540,1235)\fs145\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}KATHMANDU\N{\1c&HFFFFFF&}MA {\1c&HFFFFFF&}PANI
+Dialogue: 1,0:00:19.20,0:00:20.17,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}95 {\1c&HFFFFFF&}DEGREE
+Dialogue: 1,0:00:20.17,0:00:21.10,Cap,,0,0,0,,{\an5\pos(540,1235)\fs145\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}MA\N{\1c&HFFFFFF&}UMLINCHHA.
+Dialogue: 1,0:00:21.10,0:00:21.76,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}COOKER\N{\1c&HFFFFFF&}BHITRA
+Dialogue: 1,0:00:21.76,0:00:22.72,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}JHANDAI\N{\1c&H00D4FF&}120.
+Dialogue: 1,0:00:22.72,0:00:23.39,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}TYASAILE\N{\1c&HFFFFFF&}CHHITO
+Dialogue: 1,0:00:23.39,0:00:24.23,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}PAKNE\N{\1c&HFFFFFF&}GARCHHA.
+Dialogue: 1,0:00:24.23,0:00:25.02,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}SITI\N{\1c&HFFFFFF&}BHANEKO
+Dialogue: 1,0:00:25.02,0:00:25.69,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}KHANA\N{\1c&HFFFFFF&}PAKYO
+Dialogue: 1,0:00:25.69,0:00:26.35,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}BHANNE\N{\1c&HFFFFFF&}HOINA.
+Dialogue: 1,0:00:26.35,0:00:26.75,Cap,,0,0,0,,{\an5\pos(540,1235)\fs154\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&H00D4FF&}PRESSURE
+Dialogue: 1,0:00:26.75,0:00:27.30,Cap,,0,0,0,,{\an5\pos(540,1235)\fs144\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}FULL {\1c&HFFFFFF&}BHAYO
+Dialogue: 1,0:00:27.30,0:00:27.70,Cap,,0,0,0,,{\an5\pos(540,1235)\fs152\fscx72\fscy72\t(0,70,\fscx107\fscy107)\t(70,130,\fscx100\fscy100)}{\1c&HFFFFFF&}BHANNE {\1c&HFFFFFF&}HO.
+Dialogue: 2,0:00:15.93,0:00:16.44,Cap,,0,0,0,,{\an5\pos(540,1290)\fs176\fscx60\fscy60\t(0,80,\fscx112\fscy112)\t(80,150,\fscx100\fscy100)}TYAHI HO\N{\1c&H00D4FF&}SITI!

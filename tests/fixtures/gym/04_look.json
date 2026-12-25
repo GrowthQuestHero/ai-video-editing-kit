@@ -1,0 +1,17 @@
+[
+ {
+  "name": "gym_title",
+  "beat": 0,
+  "t": 1.5
+ },
+ {
+  "name": "gym_tag",
+  "beat": 1,
+  "t": 2
+ },
+ {
+  "name": "gym_caption",
+  "beat": 2,
+  "t": 9
+ }
+]

@@ -1,0 +1,4 @@
+All fonts here are free under the SIL Open Font License 1.1 (OK for videos, thumbnails and commercial use):
+- Instrument Serif (Instrument), OFL_InstrumentSerif.txt
+- Inter (Rasmus Andersson / The Inter Project Authors), https://github.com/rsms/inter
+- Poppins (Indian Type Foundry), OFL_Poppins.txt

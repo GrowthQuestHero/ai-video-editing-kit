@@ -1,0 +1,26 @@
+{
+ "topic": "Click pen",
+ "slug": "click-pen",
+ "started": "",
+ "script": "Click. The tip comes out. Click. It hides again. Same button, same push. So how does it know? Inside, there's a tiny wheel with slanted teeth. Every push turns it one step. One step, it catches on a ledge, and the tip stays out. Next step, it drops into a slot, and the spring pulls the tip back in. Out, in, out, in. All from one little wheel.",
+ "recording": null,
+ "voice": "am_michael",
+ "hook": "HOW DOES|IT *KNOW?*",
+ "hook_at": [[540, 318, 100], [540, 318, 100]],
+ "yellow": ["tip", "hides", "same push", "know", "tiny wheel", "slanted teeth", "one step", "ledge", "out", "slot", "spring", "one little wheel"],
+ "shots": [
+  ["hook", 0], ["out", "comes out", -0.15], ["hide", "click#2"], ["same", "same button"], ["wonder", "so how"], ["into", "inside"], ["wheel", "a tiny wheel"],
+  ["teeth", "with slanted"], ["push", "every push"], ["turn", "one step"], ["ledge", "one step#2"], ["stays", "and the tip stays"], ["slot", "next step"], ["back", "and the spring"], ["pull", "the tip back"], ["fast", "out in out"], ["show", "all from"]
+ ],
+ "arrows": {"out": "out", "wheel": "tiny wheel", "ledge": "a ledge", "slot": "a slot", "show": ["one little", 0.1]},
+ "clicks": [0.30, ["click#2", 0.12]],
+ "big": ["into", "push", "fast"],
+ "sounds": [
+  ["click_soft", ["same button", 0.10], null, -12], ["click_soft", ["same button", 0.48], null, -12],
+  ["tick", ["every push>", 0.05], null, -8], ["clack", "one step", null, -14],
+  ["clack", "catches", null, -10], ["tick", "a slot", null, -8], ["whoosh_slow", ["the spring", 0.05], null, -20], ["ring", "the spring", null, -24],
+  ["click_soft", "out in", null, -9], ["click_soft", "in out in", null, -9], ["click_soft", "out in#2", null, -9], ["click_soft", ["out in#2", 0.4], null, -9]
+ ],
+ "pauses": {},
+ "cover": {"words": ["HOW", "IT", "KNOWS"], "zoom": 1.0, "key_at": [-0.16, 0.14]}
+}
