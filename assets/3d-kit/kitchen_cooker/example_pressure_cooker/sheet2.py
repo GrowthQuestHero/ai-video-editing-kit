@@ -1,4 +1,4 @@
-import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # where 3D_TEMPLATES was copied to
+import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # the 3d-kit folder
 import sys;sys.path.insert(0,KIT+'/engine');import fast3d as F,subprocess
 from pathlib import Path
 EP=Path(__file__).resolve().parent;f,ts,out,w,cols=sys.argv[1],[float(x) for x in sys.argv[2].split(',')],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]);P=[]

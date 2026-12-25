@@ -6,8 +6,8 @@ import json, math, re, sys
 from pathlib import Path
 import os
 HERE = Path(__file__).resolve().parent
-KIT = next((p for p in (HERE.parent, Path(os.environ.get('KIT', '/')), Path('/mnt/project-files/ASSETS/library/3D_TEMPLATES')) if (p / 'engine/voice.py').exists()), None)
-if not KIT: sys.exit('3D_TEMPLATES not found: set KIT to its folder')
+KIT = next((p for p in (HERE.parent, Path(os.environ.get('KIT', '/'))) if (p / 'engine/voice.py').exists()), None)
+if not KIT: sys.exit('3d-kit not found: set KIT to its folder')
 sys.path.insert(0, str(KIT / 'engine'))
 import voice as vo
 FPS = 30; ep = Path(sys.argv[1]).resolve(); s = json.loads((ep / 'story.json').read_text())

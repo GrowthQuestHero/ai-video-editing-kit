@@ -1,0 +1,78 @@
+{
+  "name": "gym_iron",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "focus_x": 0.5,
+  "focus_y": 0.4,
+  "zoom_pattern": [
+    1.0,
+    1.15
+  ],
+  "loudness": {
+    "I": -14,
+    "TP": -1.5,
+    "LRA": 11
+  },
+  "cut": {
+    "min_silence": 0.3,
+    "min_speech": 0.15,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "merge_gap": 0.1,
+    "threshold_db": null,
+    "phrase_gap": 0.45,
+    "retake_lookahead": 3,
+    "retake_similarity": 0.6
+  },
+  "sfx": {
+    "on_zoom_change": {
+      "sound": "whoosh",
+      "gain_db": -24,
+      "offset": -0.22
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "font": "Lato",
+    "size": 96,
+    "color": "#FFFFFF",
+    "highlight": "#E9FF3B",
+    "outline_color": "#000000",
+    "outline": 7,
+    "shadow": 3,
+    "margin_v": 560,
+    "max_words": 2,
+    "uppercase": true,
+    "weight": 900
+  },
+  "description": "Black and blood-red with volt highlights. Heavy, loud, gym energy.",
+  "palette": {
+    "bg1": "#0B0B0C",
+    "bg2": "#3A0D10",
+    "text": "#FFFFFF",
+    "primary": "#E63946",
+    "accent": "#E9FF3B",
+    "card": "#16161A",
+    "card_text": "#FFFFFF",
+    "dark": "#0B0B0C"
+  },
+  "fonts": {
+    "title": {
+      "name": "Lato",
+      "weight": 900
+    },
+    "body": {
+      "name": "Poppins",
+      "weight": 700
+    },
+    "mono": {
+      "name": "Noto Sans Mono",
+      "weight": 700
+    },
+    "script": {
+      "name": "Lora",
+      "weight": 700
+    }
+  }
+}

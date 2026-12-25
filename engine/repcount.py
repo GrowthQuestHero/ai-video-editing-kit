@@ -31,7 +31,8 @@ def roi_frames(path, roi):
     x0, y0, x1, y1 = roi
     vf = ("fps=%d,crop=iw*%.3f:ih*%.3f:iw*%.3f:ih*%.3f,scale=%d:%d,format=gray"
           % (FPS, x1 - x0, y1 - y0, x0, y0, S, S))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-hwaccel", "videotoolbox", "-i", str(path), "-an",
+    hw = ["-hwaccel", "videotoolbox"] if sys.platform == "darwin" else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", *hw, "-i", str(path), "-an",
                           "-vf", vf, "-f", "rawvideo", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, S * S).astype(np.float32)
 

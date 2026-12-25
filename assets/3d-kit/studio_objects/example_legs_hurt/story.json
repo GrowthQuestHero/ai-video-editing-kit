@@ -1,0 +1,18 @@
+{
+ "topic": "Why your legs hurt 2 days after leg day",
+ "slug": "legs-hurt",
+ "recording": null,
+ "length": 29.6,
+ "cover": ["NOT", "LACTIC", "ACID"],
+ "sounds": [["thud", 0.20, null, 2], ["clack", 0.23, null, -9], ["liquid_loop", ["That's gone"], ["an hour"], -19], ["creak", ["stretches"], null, -13], ["clack", ["tiny tears"], null, -12], ["bloop", ["a repair"], null, -14], ["bloop", ["crew"], null, -15], ["bubbles_loop", ["the area"], ["swells"], -24], ["tick", ["the soreness"], null, -13], ["tick", ["peaks"], null, -11], ["click_soft", ["day two"], null, -6], ["ring", ["thicker"], null, -17], ["clack", ["hurts less"], null, -20]],
+ "shots": [
+  {"id": "drop",   "say": "Two days after | leg day, | even sitting down | hurts."},
+  {"id": "vial",   "say": "It's not lactic acid. | That's gone | within about | an hour.", "arrow": "That's gone"},
+  {"id": "inside", "say": "Inside your thigh | are thousands of | tiny fibers.", "arrow": "tiny fibers"},
+  {"id": "tears",  "say": "Lowering heavy weight | stretches them. | Some get | tiny tears.", "arrow": "tiny tears"},
+  {"id": "crew",   "say": "So your body sends | a repair crew, | and the area | swells."},
+  {"id": "gauge",  "say": "That's why | the soreness | peaks around | day two.", "arrow": "day two"},
+  {"id": "heal",   "say": "Then the fibers | heal, | and grow back | thicker.", "arrow": "thicker"},
+  {"id": "again",  "say": "And next leg day, | the same weight | hurts less."}
+ ]
+}

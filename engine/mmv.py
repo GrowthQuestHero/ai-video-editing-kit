@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mmv.py - the repeatable steps of the creator's "make-my-video" edit system, as one script.
+"""mmv.py - the repeatable steps of a video edit, as one script.
 
 Only needs python3 + ffmpeg/ffprobe (numpy only for `sync`). Installs nothing.
 Never deletes or overwrites: every output gets a new name (_v2, _v3 ...) unless you pass --force,
@@ -29,8 +29,9 @@ Tool commands (run `python3 mmv.py <command> -h` for options):
 import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
 # Prefer the full ffmpeg build (drawtext/libass) when it is installed; the plain Homebrew one lacks them.
-if os.path.isdir("/opt/homebrew/opt/ffmpeg-full/bin"):
-    os.environ["PATH"] = "/opt/homebrew/opt/ffmpeg-full/bin:" + os.environ.get("PATH", "")
+for _d in ("/usr/local/opt/ffmpeg-full/bin", "/opt/homebrew/opt/ffmpeg-full/bin"):
+    if os.path.isdir(_d):
+        os.environ["PATH"] = _d + os.pathsep + os.environ.get("PATH", "")
 
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".mts"}
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac"}
@@ -49,8 +50,8 @@ def ff(*args):
     return ["ffmpeg", "-nostdin", "-hide_banner", "-v", "error", "-y", *args]
 
 
-# RENDER RULES (the creator 16 Dec, keep the Mac cool): finals 1080p30, 4K only when he writes "4K" in his command
-# (job7 --4k / encode4k --res 4k / MMV_RES=4k). Every encode uses h264_videotoolbox (Mac hardware encoder).
+# RENDER RULES (keep the computer cool): finals 1080p30, 4K only when you ask for it
+# (job7 --4k / encode4k --res 4k / MMV_RES=4k). On a Mac every encode uses h264_videotoolbox (hardware encoder).
 def res4k():
     return os.environ.get("MMV_RES", "1080").lower() in ("4k", "2160")
 
@@ -61,14 +62,14 @@ def final_wh(vertical=False):
 
 
 def venc(w, h):
-    """Video encoder args: h264_videotoolbox at a bitrate for the frame size. Off a Mac (cloud sandbox tests only)
-    there is no VideoToolbox, so it falls back to libx264 and says so."""
+    """Video encoder args: h264_videotoolbox at a bitrate for the frame size. Off a Mac there is
+    no VideoToolbox, so it uses libx264 and says so."""
     px = w * h
     mb = 3 if px <= 960 * 540 else 6 if px <= 1280 * 720 else 12 if px <= 1920 * 1080 else 40
     if sys.platform == "darwin":
         return ["-c:v", "h264_videotoolbox", "-b:v", f"{mb}M", "-maxrate", f"{mb * 3 // 2}M", "-bufsize", f"{mb * 2}M",
                 "-profile:v", "high", "-pix_fmt", "yuv420p"]
-    print("note: not a Mac, no VideoToolbox here: using libx264 (test only)", file=sys.stderr)
+    print("note: not a Mac, so using libx264 (slower)", file=sys.stderr)
     return ["-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{mb}M", "-profile:v", "high", "-pix_fmt", "yuv420p"]
 
 
@@ -293,7 +294,7 @@ def cmd_sheet(a):
                f"scale={a.tile}:-2,drawtext=text='{hms(t).replace(':', chr(92) + ':')}':x=6:y=6:fontsize=20:"
                f"fontcolor=white:box=1:boxcolor=black@0.6:expansion=none", "-update", "1", f"f{i:04d}.jpg"), cwd=tmpd)
     out = os.path.abspath(safe_out(a.out, a.force))
-    # run inside the frames folder: a "%" in a folder name (e.g. "1% Better Media") breaks ffmpeg image patterns
+    # run inside the frames folder: a "%" in a folder name (e.g. "50% done") breaks ffmpeg image patterns
     run(ff("-framerate", "1", "-i", "f%04d.jpg", "-vf", f"tile={a.cols}x{rows}:padding=4",
            "-frames:v", "1", "-q:v", "3", "-update", "1", "_sheet.jpg"), cwd=tmpd)
     os.replace(os.path.join(tmpd, "_sheet.jpg"), out)
@@ -530,7 +531,7 @@ def main():
         A("--logo", default=None, help="channel logo image to burn in as a round badge"),
         A("--logo-size", type=float, default=0.11), A("--ss", type=float, default=0.0),
         A("--to", type=float, default=None), A("--video-only", action="store_true"),
-        A("--res", choices=["1080", "4k"], default=None, help="default 1080; 4k only when the creator writes 4K"))
+        A("--res", choices=["1080", "4k"], default=None, help="default 1080"))
     add("logo", cmd_logo, A("video"), A("logo"), A("out"), A("--size", type=float, default=0.11),
         A("--opacity", type=float, default=0.92), A("--short", action="store_true"), A("--crf", type=int, default=17),
         A("--preset", default="veryfast"))

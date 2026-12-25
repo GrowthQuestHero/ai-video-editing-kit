@@ -1,7 +1,6 @@
 #!/bin/bash
-# Cloud only, about one minute: the free AI voice (Kokoro, Apache 2.0) with word timing switched on, and the caption font.
-# Not for a Mac: nothing gets installed there without asking.
-[ "$(uname)" = Darwin ] && { echo "Cloud only. On the Mac use a recording, or run FAST 3D in the Claude project."; exit 1; }
+# Linux only, about one minute: the free AI voice (Kokoro, Apache 2.0, about 350 MB) with word timing switched on, and the caption font.
+[ "$(uname)" = Darwin ] && { echo "Linux only. On a Mac use your own recording (\"recording\" in story.json)."; exit 1; }
 set -e; D=${TTS_DIR:-/tmp/tts}; mkdir -p $D; H="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p ~/.fonts && cp -n "$H/4_captions/Inter-Black.otf" ~/.fonts/ 2>/dev/null; fc-cache -f ~/.fonts >/dev/null 2>&1 &
 [ -s $D/kokoro-v1.0-timed.onnx ] && python3 -c "import kokoro_onnx,numpy,PIL" 2>/dev/null && { wait; echo ready; exit 0; }

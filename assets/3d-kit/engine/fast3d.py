@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """FAST 3D: one 3D story Short from a script, using the saved templates. Run the steps in this order:
-  fast3d.py new <slug> --topic "Click pen" --started 2026-12-22T11:02:12Z    makes the work folder with starter files; the clock starts at the creator's message
+  fast3d.py new <slug> --topic "Click pen" --started 2026-12-22T11:02:12Z    makes WORK/<date>_<slug> with starter files (--started is optional, only for the clock)
   fast3d.py voice <work folder>      the script word for word -> voice.wav, timeline.json (all times come from here)
   fast3d.py look <folder> [shots]    quick check pictures while building (sheet.jpg); "cover" is one of them
   fast3d.py preview <folder>         the one 540p preview, plus sheet.jpg
@@ -17,14 +17,11 @@ from render import MAC, render
 FPS = 30
 snap = lambda t: round(t * FPS) / FPS
 load = lambda ep, n: json.loads((ep / n).read_text())
-CLOUD_ROOT = Path('/mnt/project-files')
 
 
 def root():
-    """the folder that holds FINISHED_VIDEOS/SHORTS: a folder called DAILY_DROP if there is one, else the project files"""
-    for p in TPL.resolve().parents:
-        if (p / 'DAILY_DROP').is_dir(): return p / 'DAILY_DROP'
-    return CLOUD_ROOT if CLOUD_ROOT.is_dir() else Path.cwd()
+    """where WORK and FINISHED_VIDEOS go: the folder in SHORTS_DIR, else the folder you are in"""
+    return Path(os.environ.get('SHORTS_DIR') or Path.cwd()).resolve()
 
 
 class Clock:
@@ -43,11 +40,11 @@ class Clock:
         sys.exit(f'story.json: the script never says "{x}"')
 
 
-NEPAL = dt.timezone(dt.timedelta(hours=5, minutes=45)); today = lambda: dt.datetime.now(NEPAL).date().isoformat()
+today = lambda: dt.date.today().isoformat()
 
 
 def new(a):
-    a.slug = a.folder; day = today(); base = Path('/home/user/fast3d') if not MAC and CLOUD_ROOT.is_dir() else root() / 'WORK'; ep = base / f'{day}_{a.slug}'
+    a.slug = a.folder; day = today(); ep = root() / 'WORK' / f'{day}_{a.slug}'
     if ep.exists(): sys.exit(f'{ep} exists already, use another slug')
     shutil.copytree(TPL / 'new_short', ep); s = load(ep, 'story.json'); s.update(topic=a.topic or a.slug.replace('-', ' ').capitalize(), slug=a.slug, started=a.started or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')); (ep / 'story.json').write_text(json.dumps(s, indent=1, ensure_ascii=False)); print(ep)
 
@@ -80,7 +77,7 @@ def make_voice(ep, a):
     (ep / 'timeline.json').write_text(json.dumps(tl)); G = captions.write(ep / 'captions.ass', tl, s.get('yellow'), s.get('hook'), s.get('hook_at'))
     print(f'{end:.2f} s, {len(SH)} shots, {len(W)} words, captions match the script word for word')
     print('words: ' + ' '.join(f'{w["w"]}@{w["a"]:.2f}' for w in W)); print('shots: ' + ', '.join(f'{n} {t:.2f}' for t, n in SH)); print('captions: ' + ' / '.join(G))
-    if end > 30: note.append(f'{end:.1f} s, over 30 s: make it anyway and tell the creator in one line')
+    if end > 30: note.append(f'{end:.1f} s, over 30 s: a shorter script works better')
     for n in note: print('NOTE', n)
     return s, tl
 
@@ -175,7 +172,7 @@ def final(ep, a):
 
 
 def took(ep):
-    s = load(ep, 'story.json'); x = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(s['started'].replace('Z', '+00:00'))).total_seconds(); print(f'took {int(x // 60)}:{int(x % 60):02d} since the message came in (target: under 20:00)')
+    s = load(ep, 'story.json'); x = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(s['started'].replace('Z', '+00:00'))).total_seconds(); print(f'took {int(x // 60)}:{int(x % 60):02d} since the start')
 
 
 if __name__ == '__main__':

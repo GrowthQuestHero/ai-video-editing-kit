@@ -85,7 +85,7 @@ fc = m.face_card(fimg); put(fr, fc, 1613 - 40, 367 - 40); save(fr, "MC10_face_ca
 
 # MC11 orange box + label (screen recordings) and maroon strike
 fr = bg(); d = ImageDraw.Draw(fr); d.rounded_rectangle((300, 250, 1300, 830), 14, fill=(250, 250, 250, 255))
-m.orange_box(fr, (420, 360, 900, 470), "DAILY_DROP")
+m.orange_box(fr, (420, 360, 900, 470), "MY CLIPS")
 d = ImageDraw.Draw(fr); d.text((960, 690), "Chazipity", font=m.inter(48), fill=m.MUTED, anchor="mm")
 m.strike(fr, 840, 700, 1080, 680); save(fr, "MC11_orange_box_and_strike")
 

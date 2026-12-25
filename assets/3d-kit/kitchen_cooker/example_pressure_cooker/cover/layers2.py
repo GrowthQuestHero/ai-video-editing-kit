@@ -1,4 +1,4 @@
-import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # where 3D_TEMPLATES was copied to
+import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # the 3d-kit folder
 import sys;sys.path.insert(0,KIT+'/engine');import fast3d as F,json
 from pathlib import Path
 EP=Path(__file__).resolve().parent;o=json.loads((EP/'params.json').read_text())

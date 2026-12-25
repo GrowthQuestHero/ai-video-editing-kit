@@ -1,0 +1,78 @@
+{
+  "name": "ai_business",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "focus_x": 0.5,
+  "focus_y": 0.4,
+  "zoom_pattern": [
+    1.0,
+    1.12
+  ],
+  "loudness": {
+    "I": -14,
+    "TP": -1.5,
+    "LRA": 11
+  },
+  "cut": {
+    "min_silence": 0.3,
+    "min_speech": 0.15,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "merge_gap": 0.1,
+    "threshold_db": null,
+    "phrase_gap": 0.45,
+    "retake_lookahead": 3,
+    "retake_similarity": 0.6
+  },
+  "sfx": {
+    "on_zoom_change": {
+      "sound": "whoosh",
+      "gain_db": -24,
+      "offset": -0.22
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "font": "Poppins",
+    "size": 84,
+    "color": "#FFFFFF",
+    "highlight": "#FFBE0B",
+    "outline_color": "#000000",
+    "outline": 6,
+    "shadow": 3,
+    "margin_v": 560,
+    "max_words": 3,
+    "uppercase": true,
+    "weight": 700
+  },
+  "description": "Deep navy, electric blue and gold. Stats, systems, AI x marketing.",
+  "palette": {
+    "bg1": "#0A1224",
+    "bg2": "#1C2E55",
+    "text": "#FFFFFF",
+    "primary": "#3A86FF",
+    "accent": "#FFBE0B",
+    "card": "#14213D",
+    "card_text": "#FFFFFF",
+    "dark": "#0A1224"
+  },
+  "fonts": {
+    "title": {
+      "name": "Poppins",
+      "weight": 700
+    },
+    "body": {
+      "name": "Poppins",
+      "weight": 500
+    },
+    "mono": {
+      "name": "Noto Sans Mono",
+      "weight": 700
+    },
+    "script": {
+      "name": "Lora",
+      "weight": 600
+    }
+  }
+}

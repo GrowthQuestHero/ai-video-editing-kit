@@ -1,5 +1,5 @@
 """Sound of the pressure cooker Short. Whistle, clink and hiss are calculated here (no samples). Music: the kit's own loop, silent from FULL until the whistle ends."""
-import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # where 3D_TEMPLATES was copied to
+import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # the 3d-kit folder
 import sys,json,shutil;sys.path[:0]=[KIT+'/5_sounds',KIT+'/engine']
 import numpy as np,mix as mixer
 from pathlib import Path

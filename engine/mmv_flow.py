@@ -19,7 +19,7 @@ BRAND = os.path.join(STUDIO, "my_brand")
 WHISPER = os.environ.get("WHISPER_CLI") or shutil.which("whisper-cli") or "whisper-cli"
 MODEL = os.environ.get("WHISPER_MODEL") or os.path.join(STUDIO, "models", "ggml-small.bin")
 LOGO = os.environ.get("KIT_LOGO") or os.path.join(BRAND, "logo.jpg")
-# the creator's standing preference: every LONG video gets the brand intro + outro, Shorts never.
+# every LONG video gets your intro + outro, Shorts never (--no-intro-outro turns it off).
 INTRO = os.environ.get("KIT_INTRO") or os.path.join(BRAND, "intro.mp4")
 OUTRO = os.environ.get("KIT_OUTRO") or os.path.join(BRAND, "outro.mp4")
 BUMPER_LUFS = -14.5  # was -16: on a 22 s video the 13 s of bumpers pulled the whole file to -15.2 LUFS (Day 5)
@@ -44,7 +44,7 @@ def save(work, st):
 def gate(st, n, force=False):
     prev = st["stages"].get(str(n - 1), {})
     if n > 1 and not prev.get("approved") and not force:
-        sys.exit(f"STOP: job {n - 1} ({JOBS[n - 1]}) is not approved. Show the creator its result; after his OK run "
+        sys.exit(f"STOP: job {n - 1} ({JOBS[n - 1]}) is not approved. Show the creator its result; after the OK run "
                  f"`mmv.py approve {st['work']} {n - 1}`.")
 
 
@@ -413,7 +413,7 @@ def _long_with_outro(work, snd, master, logo, out, a):
     import mmv_qc as Q
     outro = a.outro or OUTRO
     if not os.path.exists(outro):
-        sys.exit(f"Brand outro clip not found: {outro} (pass --outro FILE, or --no-intro-outro only if the creator says so)")
+        sys.exit(f"Brand outro clip not found: {outro} (pass --outro FILE, or --no-intro-outro)")
     D = M.duration(snd)
     parts = os.path.join(work, "_tmp", os.path.splitext(os.path.basename(out))[0] + "_parts")
     os.makedirs(parts, exist_ok=True)
@@ -462,7 +462,7 @@ def _long_with_bumpers(st, work, snd, master, logo, out, a):
     for f in (intro, outro):
         if not os.path.exists(f):
             sys.exit(f"Brand intro/outro clip not found: {f} (pass --intro/--outro FILE, or --no-intro-outro "
-                     "only if the creator says so)")
+                     "if you have none)")
     fps = 30
     D = M.duration(snd)
     hook = a.hook if a.hook is not None else st.get("hook_s", 30.0)
@@ -535,7 +535,7 @@ def _long_with_bumpers(st, work, snd, master, logo, out, a):
 def cmd_job7(a):
     st = load(a.work)
     gate(st, 7, a.force_gate)
-    # RENDER RULES: 1080p unless the creator wrote "4K" in his command (then pass --4k). Child mmv.py calls inherit MMV_RES.
+    # RENDER RULES: 1080p unless --4k is given. Child mmv.py calls inherit MMV_RES.
     os.environ["MMV_RES"] = "4k" if a.four_k else "1080"
     work, final = st["work"], st["final"]
     import mmv_qc as Q
@@ -550,7 +550,7 @@ def cmd_job7(a):
         sys.exit(f"Channel logo not found: {logo} (pass --logo FILE)")
     D = Q.qc_video(snd, "preview", deep=False)["duration"]
     bump = None
-    # the creator 10 Dec: gym long videos get intro + outro; talking (digital marketing / AI series) gets the outro only
+    # gym long videos get intro + outro; talking videos get the outro only
     with_intro = st.get("kind") == "gym" or a.with_intro
     if a.no_intro_outro:
         mmv("encode4k", snd, long_, "--audio", master, "--budget", "100000", "--logo", logo)
@@ -644,15 +644,15 @@ def register(sp):
     add("job2", cmd_job2, A("work"), A("--vertical", action="store_true"), G)
     add("job3", cmd_job3, A("work"), G)
     add("job4", cmd_job4, A("work"), A("--vertical", action="store_true"),
-        A("--4k", dest="four_k", action="store_true", help="only when the creator writes 4K"), G)
+        A("--4k", dest="four_k", action="store_true", help="stills in 4K"), G)
     add("job5", cmd_job5, A("work"), A("--vertical", action="store_true"), A("--budget", type=float, default=0), G)
     add("job6", cmd_job6, A("work"), A("--hook", type=float, default=30), G)
     add("job7", cmd_job7, A("work"), A("--name", default=None), A("--logo", default=None),
         A("--budget", type=float, default=0), A("--intro", default=None), A("--outro", default=None),
         A("--hook", type=float, default=None, help="intro position (s); default: job6's --hook"),
-        A("--no-intro-outro", action="store_true", help="only when the creator says so for this video"),
+        A("--no-intro-outro", action="store_true", help="leave out the intro and the outro"),
         A("--with-intro", action="store_true", help="talking video with the intro too (default: outro only)"),
-        A("--4k", dest="four_k", action="store_true", help="4K final: only when the creator writes 4K in his command"), G)
+        A("--4k", dest="four_k", action="store_true", help="4K final instead of 1080p"), G)
     add("qc", cmd_qc, A("file"), A("--kind", choices=["long", "short", "preview"], default="preview"),
         A("--expect", type=float, default=None))
     add("manifest", cmd_manifest, A("folder"))

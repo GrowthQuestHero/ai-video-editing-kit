@@ -1,0 +1,1019 @@
+[
+ {
+  "name": "hook_slam",
+  "group": "hooks",
+  "theme": "gym_iron",
+  "seconds": 2.6,
+  "desc": "Big title slams in with a screen shake and an accent bar.",
+  "params": {
+   "line1": "I TRAINED",
+   "line2": "30 DAYS STRAIGHT"
+  },
+  "preview": "previews/hooks__hook_slam.mp4",
+  "sounds": [
+   "impact"
+  ]
+ },
+ {
+  "name": "hook_typewriter",
+  "group": "hooks",
+  "theme": "daily_log",
+  "seconds": 3.2,
+  "desc": "Line types itself out with a blinking cursor and soft keys.",
+  "params": {
+   "text": "what 1% better looks like",
+   "label": "DAY 47 \u00b7 06:10 AM"
+  },
+  "preview": "previews/hooks__hook_typewriter.mp4",
+  "sounds": [
+   "tick"
+  ]
+ },
+ {
+  "name": "hook_split",
+  "group": "hooks",
+  "theme": "gym_iron",
+  "seconds": 2.4,
+  "desc": "Two lines slide in from opposite sides and lock together.",
+  "params": {
+   "left": "NO GYM?",
+   "right": "NO EXCUSES."
+  },
+  "preview": "previews/hooks__hook_split.mp4",
+  "sounds": [
+   "swipe"
+  ]
+ },
+ {
+  "name": "big_word",
+  "group": "hooks",
+  "theme": "nepal_sunrise",
+  "seconds": 2.4,
+  "desc": "One giant word with a marker block wiping in behind it.",
+  "params": {
+   "word": "DISCIPLINE",
+   "sub": "beats motivation"
+  },
+  "preview": "previews/hooks__big_word.mp4",
+  "sounds": [
+   "pop",
+   "swipe"
+  ]
+ },
+ {
+  "name": "question_pop",
+  "group": "hooks",
+  "theme": "clean_minimal",
+  "seconds": 3.0,
+  "desc": "A question card pops with a bouncing question-mark badge.",
+  "params": {
+   "q": "Would you do this every single day?"
+  },
+  "preview": "previews/hooks__question_pop.mp4",
+  "sounds": [
+   "pop"
+  ]
+ },
+ {
+  "name": "focus_box",
+  "group": "hooks",
+  "theme": "ai_business",
+  "seconds": 2.6,
+  "desc": "Draws a selection box around something with a small label tag.",
+  "params": {
+   "x": 540,
+   "y": 700,
+   "w": 560,
+   "h": 420,
+   "label": "LOOK AT THIS"
+  },
+  "preview": "previews/hooks__focus_box.mp4",
+  "sounds": [
+   "pop",
+   "swipe"
+  ]
+ },
+ {
+  "name": "day_stamp",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 2.6,
+  "desc": "DAY number rolls up fast, then stamps with a ring.",
+  "params": {
+   "day": 47,
+   "of": 365,
+   "tag": "1% BETTER"
+  },
+  "preview": "previews/daily_log__day_stamp.mp4",
+  "sounds": [
+   "impact",
+   "pop"
+  ]
+ },
+ {
+  "name": "rec_timestamp",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 3.0,
+  "desc": "Camera-style REC dot with date and time in the corner.",
+  "params": {
+   "date": "SAT 28 NOV 2026",
+   "time": "06:12 AM",
+   "place": "KATHMANDU"
+  },
+  "preview": "previews/daily_log__rec_timestamp.mp4",
+  "sounds": [
+   "tick"
+  ]
+ },
+ {
+  "name": "progress_1pct",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 3.0,
+  "desc": "Year progress bar fills to today and counts the percent.",
+  "params": {
+   "label": "1% BETTER EVERY DAY",
+   "day": 47,
+   "of": 365
+  },
+  "preview": "previews/daily_log__progress_1pct.mp4",
+  "sounds": [
+   "ding",
+   "riser"
+  ]
+ },
+ {
+  "name": "checklist",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 3.6,
+  "desc": "Today's tasks appear and get ticked off one by one.",
+  "params": {
+   "title": "TODAY",
+   "items": [
+    "Gym at 6 AM",
+    "Edit 1 reel",
+    "Read 10 pages"
+   ]
+  },
+  "preview": "previews/daily_log__checklist.mp4",
+  "sounds": [
+   "ding",
+   "pop",
+   "swipe"
+  ]
+ },
+ {
+  "name": "day_timeline",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 3.4,
+  "desc": "Morning-to-night timeline; dots light up as the day moves.",
+  "params": {
+   "stops": [
+    "5:30 WAKE",
+    "6:00 GYM",
+    "1:00 WORK",
+    "9:00 LOG"
+   ],
+   "active": 2
+  },
+  "preview": "previews/daily_log__day_timeline.mp4",
+  "sounds": [
+   "tick"
+  ]
+ },
+ {
+  "name": "energy_meter",
+  "group": "daily_log",
+  "theme": "nepal_sunrise",
+  "seconds": 2.8,
+  "desc": "Five-segment energy / mood meter that fills up.",
+  "params": {
+   "label": "ENERGY TODAY",
+   "level": 4
+  },
+  "preview": "previews/daily_log__energy_meter.mp4",
+  "sounds": [
+   "tick"
+  ]
+ },
+ {
+  "name": "rep_counter",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 3.6,
+  "desc": "Huge rep number ticks up with a pop on every rep.",
+  "params": {
+   "reps": 8,
+   "rep_s": 0.35,
+   "label": "REPS"
+  },
+  "preview": "previews/gym__rep_counter.mp4",
+  "sounds": [
+   "impact",
+   "tick"
+  ]
+ },
+ {
+  "name": "set_tracker",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 2.8,
+  "desc": "SET x / y with blocks that fill set by set.",
+  "params": {
+   "set": 3,
+   "of": 4,
+   "exercise": "BENCH PRESS"
+  },
+  "preview": "previews/gym__set_tracker.mp4",
+  "sounds": [
+   "swipe",
+   "tick"
+  ]
+ },
+ {
+  "name": "pr_burst",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 2.6,
+  "desc": "NEW PR badge with burst lines shooting out and a heavy hit.",
+  "params": {
+   "title": "NEW PR",
+   "value": "100 KG"
+  },
+  "preview": "previews/gym__pr_burst.mp4",
+  "sounds": [
+   "impact",
+   "pop"
+  ]
+ },
+ {
+  "name": "weight_plate",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 2.6,
+  "desc": "Plate-shaped tag spins in with the weight on it.",
+  "params": {
+   "kg": "60",
+   "unit": "KG",
+   "x": 820,
+   "y": 520
+  },
+  "preview": "previews/gym__weight_plate.mp4",
+  "sounds": [
+   "tick",
+   "whoosh"
+  ]
+ },
+ {
+  "name": "rest_timer",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 3.0,
+  "desc": "Rest countdown with a shrinking bar; turns red at the end.",
+  "params": {
+   "seconds": 30,
+   "label": "REST"
+  },
+  "preview": "previews/gym__rest_timer.mp4",
+  "sounds": [
+   "ding",
+   "tick"
+  ]
+ },
+ {
+  "name": "heartbeat",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 2.8,
+  "desc": "Heart-rate line draws across the screen with a BPM count.",
+  "params": {
+   "bpm": 156,
+   "label": "BPM"
+  },
+  "preview": "previews/gym__heartbeat.mp4",
+  "sounds": [
+   "tick"
+  ]
+ },
+ {
+  "name": "location_pin",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 3.0,
+  "desc": "Map pin drops and bounces; place name slides in under it.",
+  "params": {
+   "place": "KATHMANDU",
+   "country": "NEPAL",
+   "coords": "27.71\u00b0 N, 85.32\u00b0 E"
+  },
+  "preview": "previews/travel__location_pin.mp4",
+  "sounds": [
+   "pop",
+   "whoosh"
+  ]
+ },
+ {
+  "name": "route_line",
+  "group": "travel",
+  "theme": "nepal_sunrise",
+  "seconds": 3.4,
+  "desc": "Dotted route draws from A to B with a distance count-up.",
+  "params": {
+   "a": "POKHARA",
+   "b": "KATHMANDU",
+   "km": 200,
+   "mode": "BY BUS"
+  },
+  "preview": "previews/travel__route_line.mp4",
+  "sounds": [
+   "pop",
+   "riser"
+  ]
+ },
+ {
+  "name": "passport_stamp",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 2.6,
+  "desc": "Rotated passport stamp slams onto the frame.",
+  "params": {
+   "top": "ARRIVED",
+   "mid": "CHINA",
+   "date": "14 NOV 2026"
+  },
+  "preview": "previews/travel__passport_stamp.mp4",
+  "sounds": [
+   "impact"
+  ]
+ },
+ {
+  "name": "postcard_title",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 3.0,
+  "desc": "Postcard-style frame: 'Greetings from' + big place name.",
+  "params": {
+   "pre": "greetings from",
+   "place": "POKHARA",
+   "sub": "day 3 of the trip"
+  },
+  "preview": "previews/travel__postcard_title.mp4",
+  "sounds": [
+   "ding",
+   "swipe"
+  ]
+ },
+ {
+  "name": "travel_stats",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 3.0,
+  "desc": "Three trip stats count up side by side.",
+  "params": {
+   "stats": [
+    [
+     "12,480",
+     "STEPS"
+    ],
+    [
+     "3",
+     "CITIES"
+    ],
+    [
+     "41",
+     "PHOTOS"
+    ]
+   ]
+  },
+  "preview": "previews/travel__travel_stats.mp4",
+  "sounds": [
+   "tick"
+  ]
+ },
+ {
+  "name": "chapter_card",
+  "group": "travel",
+  "theme": "nepal_sunrise",
+  "seconds": 2.8,
+  "desc": "Full-screen chapter card for a new part of the trip or day.",
+  "params": {
+   "num": "02",
+   "title": "The Bead Market",
+   "sub": "Yiwu, China"
+  },
+  "preview": "previews/travel__chapter_card.mp4",
+  "sounds": [
+   "whoosh"
+  ]
+ },
+ {
+  "name": "stat_count",
+  "group": "business",
+  "theme": "ai_business",
+  "seconds": 2.8,
+  "desc": "Big stat counts up with an up-arrow and a label.",
+  "params": {
+   "value": 312,
+   "prefix": "+",
+   "suffix": "%",
+   "label": "views this month"
+  },
+  "preview": "previews/business__stat_count.mp4",
+  "sounds": [
+   "ding",
+   "riser"
+  ]
+ },
+ {
+  "name": "bar_compare",
+  "group": "business",
+  "theme": "ai_business",
+  "seconds": 3.2,
+  "desc": "Before/after bars grow side by side with values.",
+  "params": {
+   "a_label": "BEFORE",
+   "a": 1200,
+   "b_label": "AFTER",
+   "b": 9800,
+   "unit": "views"
+  },
+  "preview": "previews/business__bar_compare.mp4",
+  "sounds": [
+   "riser"
+  ]
+ },
+ {
+  "name": "numbered_steps",
+  "group": "business",
+  "theme": "ai_business",
+  "seconds": 3.8,
+  "desc": "Numbered steps slide in one after another.",
+  "params": {
+   "title": "MY 3-STEP SYSTEM",
+   "steps": [
+    "Film every day",
+    "Cut the dead air",
+    "Post before 9 AM"
+   ]
+  },
+  "preview": "previews/business__numbered_steps.mp4",
+  "sounds": [
+   "swipe"
+  ]
+ },
+ {
+  "name": "strike_swap",
+  "group": "business",
+  "theme": "clean_minimal",
+  "seconds": 3.0,
+  "desc": "Old idea gets struck through; new idea pops in.",
+  "params": {
+   "old": "Post when inspired",
+   "new": "Post every day"
+  },
+  "preview": "previews/business__strike_swap.mp4",
+  "sounds": [
+   "pop",
+   "swipe"
+  ]
+ },
+ {
+  "name": "quote_card",
+  "group": "business",
+  "theme": "clean_minimal",
+  "seconds": 3.6,
+  "desc": "Big quote marks, a quote in serif, and who said it.",
+  "params": {
+   "quote": "Small daily wins compound into big results.",
+   "by": "Your name"
+  },
+  "preview": "previews/business__quote_card.mp4",
+  "sounds": [
+   "swipe"
+  ]
+ },
+ {
+  "name": "lower_third",
+  "group": "business",
+  "theme": "ai_business",
+  "seconds": 3.0,
+  "desc": "Name bar slides in at the bottom with a role line.",
+  "params": {
+   "name": "Your Name",
+   "role": "What you do"
+  },
+  "preview": "previews/business__lower_third.mp4",
+  "sounds": [
+   "swipe"
+  ]
+ },
+ {
+  "name": "follow_pill",
+  "group": "outro",
+  "theme": "nepal_sunrise",
+  "seconds": 2.8,
+  "desc": "Pulsing 'follow' pill with a plus badge.",
+  "params": {
+   "text": "Follow for more"
+  },
+  "preview": "previews/outro__follow_pill.mp4",
+  "sounds": [
+   "pop"
+  ]
+ },
+ {
+  "name": "color_wipe",
+  "group": "outro",
+  "theme": "ai_business",
+  "seconds": 0.8,
+  "desc": "Full-screen diagonal colour wipe for scene changes.",
+  "params": {},
+  "preview": "previews/outro__color_wipe.mp4",
+  "sounds": [
+   "whoosh"
+  ]
+ },
+ {
+  "name": "end_card",
+  "group": "outro",
+  "theme": "daily_log",
+  "seconds": 3.0,
+  "desc": "End screen: see you tomorrow + next day teaser.",
+  "params": {
+   "line": "SEE YOU TOMORROW",
+   "next": "DAY 48 \u2192"
+  },
+  "preview": "previews/outro__end_card.mp4",
+  "sounds": [
+   "ding",
+   "swipe"
+  ]
+ },
+ {
+  "name": "countdown_hook",
+  "group": "hooks",
+  "theme": "gym_iron",
+  "seconds": 3.0,
+  "desc": "3-2-1 countdown punches in, then the title lands.",
+  "params": {
+   "title": "WATCH THIS",
+   "sub": "before your next workout"
+  },
+  "preview": "previews/hooks__countdown_hook.mp4",
+  "sounds": [
+   "impact",
+   "tick"
+  ]
+ },
+ {
+  "name": "stop_scroll",
+  "group": "hooks",
+  "theme": "nepal_sunrise",
+  "seconds": 2.8,
+  "desc": "Flashing 'WAIT.' banner, then the reason to keep watching.",
+  "params": {
+   "flash": "WAIT.",
+   "line": "this changed my mornings"
+  },
+  "preview": "previews/hooks__stop_scroll.mp4",
+  "sounds": [
+   "impact",
+   "swipe"
+  ]
+ },
+ {
+  "name": "myth_fact",
+  "group": "hooks",
+  "theme": "clean_minimal",
+  "seconds": 4.0,
+  "desc": "MYTH gets stamped red, then FACT flips in green.",
+  "params": {
+   "myth": "You need 2 hours in the gym",
+   "fact": "45 focused minutes is enough"
+  },
+  "preview": "previews/hooks__myth_fact.mp4",
+  "sounds": [
+   "ding",
+   "swipe",
+   "whoosh"
+  ]
+ },
+ {
+  "name": "highlight_sentence",
+  "group": "hooks",
+  "theme": "ai_business",
+  "seconds": 3.2,
+  "desc": "A sentence appears word by word; the key word gets a marker block.",
+  "params": {
+   "words": [
+    "The",
+    "secret",
+    "is",
+    "boring",
+    "consistency"
+   ],
+   "key": 3
+  },
+  "preview": "previews/hooks__highlight_sentence.mp4",
+  "sounds": [
+   "swipe",
+   "tick"
+  ]
+ },
+ {
+  "name": "alarm_clock",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 3.0,
+  "desc": "Clock face; hands spin to the wake-up time, then it rings.",
+  "params": {
+   "hour": 5,
+   "minute": 30,
+   "label": "5:30 AM WAKE UP"
+  },
+  "preview": "previews/daily_log__alarm_clock.mp4",
+  "sounds": [
+   "ding",
+   "riser"
+  ]
+ },
+ {
+  "name": "streak_flame",
+  "group": "daily_log",
+  "theme": "nepal_sunrise",
+  "seconds": 2.8,
+  "desc": "Flame flickers up beside a streak count.",
+  "params": {
+   "days": 47,
+   "label": "DAY STREAK"
+  },
+  "preview": "previews/daily_log__streak_flame.mp4",
+  "sounds": [
+   "pop",
+   "whoosh"
+  ]
+ },
+ {
+  "name": "journal_note",
+  "group": "daily_log",
+  "theme": "daily_log",
+  "seconds": 3.8,
+  "desc": "Lined notebook card; today's notes write in line by line.",
+  "params": {
+   "title": "Today I learned",
+   "lines": [
+    "Sleep > extra set",
+    "Film first, edit later",
+    "Walk after lunch"
+   ]
+  },
+  "preview": "previews/daily_log__journal_note.mp4",
+  "sounds": [
+   "swipe",
+   "tick"
+  ]
+ },
+ {
+  "name": "calendar_tile",
+  "group": "daily_log",
+  "theme": "clean_minimal",
+  "seconds": 2.6,
+  "desc": "Tear-off calendar tile flips to today's date.",
+  "params": {
+   "month": "DEC",
+   "day": 8,
+   "weekday": "TUESDAY"
+  },
+  "preview": "previews/daily_log__calendar_tile.mp4",
+  "sounds": [
+   "pop",
+   "swipe"
+  ]
+ },
+ {
+  "name": "weather_now",
+  "group": "daily_log",
+  "theme": "travel_postcard",
+  "seconds": 2.8,
+  "desc": "Sun with spinning rays, temperature counts up, place below.",
+  "params": {
+   "temp": 18,
+   "place": "KATHMANDU",
+   "note": "clear sky"
+  },
+  "preview": "previews/daily_log__weather_now.mp4",
+  "sounds": [
+   "pop",
+   "riser"
+  ]
+ },
+ {
+  "name": "exercise_title",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 2.8,
+  "desc": "Exercise name bar with sets x reps chip slides in low.",
+  "params": {
+   "name": "LAT PULLDOWN",
+   "scheme": "4 x 12",
+   "muscle": "BACK"
+  },
+  "preview": "previews/gym__exercise_title.mp4",
+  "sounds": [
+   "pop",
+   "swipe"
+  ]
+ },
+ {
+  "name": "split_chips",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 2.6,
+  "desc": "PUSH / PULL / LEGS chips; today's one lights up.",
+  "params": {
+   "days": [
+    "PUSH",
+    "PULL",
+    "LEGS"
+   ],
+   "today": 1
+  },
+  "preview": "previews/gym__split_chips.mp4",
+  "sounds": [
+   "pop",
+   "tick"
+  ]
+ },
+ {
+  "name": "macro_rings",
+  "group": "gym",
+  "theme": "ai_business",
+  "seconds": 3.2,
+  "desc": "Protein / carbs / fat rings fill with gram counts.",
+  "params": {
+   "macros": [
+    [
+     "PROTEIN",
+     160,
+     180
+    ],
+    [
+     "CARBS",
+     220,
+     300
+    ],
+    [
+     "FAT",
+     55,
+     70
+    ]
+   ]
+  },
+  "preview": "previews/gym__macro_rings.mp4",
+  "sounds": [
+   "riser"
+  ]
+ },
+ {
+  "name": "water_glasses",
+  "group": "gym",
+  "theme": "travel_postcard",
+  "seconds": 3.0,
+  "desc": "Eight glasses fill one by one for water intake.",
+  "params": {
+   "glasses": 6,
+   "goal": 8,
+   "label": "WATER TODAY"
+  },
+  "preview": "previews/gym__water_glasses.mp4",
+  "sounds": [
+   "pop"
+  ]
+ },
+ {
+  "name": "workout_summary",
+  "group": "gym",
+  "theme": "gym_iron",
+  "seconds": 3.2,
+  "desc": "End-of-session stats: time, calories, volume, all counting up.",
+  "params": {
+   "minutes": 62,
+   "kcal": 540,
+   "kg": 8450
+  },
+  "preview": "previews/gym__workout_summary.mp4",
+  "sounds": [
+   "impact",
+   "swipe",
+   "tick"
+  ]
+ },
+ {
+  "name": "flight_path",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 3.4,
+  "desc": "Plane flies a dotted arc between two airport codes.",
+  "params": {
+   "from": "KTM",
+   "to": "PVG",
+   "from_city": "Kathmandu",
+   "to_city": "Shanghai",
+   "hours": "5h 40m"
+  },
+  "preview": "previews/travel__flight_path.mp4",
+  "sounds": [
+   "pop",
+   "riser"
+  ]
+ },
+ {
+  "name": "polaroid",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 3.0,
+  "desc": "Polaroid frame drops in with a handwritten caption; centre stays clear.",
+  "params": {
+   "caption": "Phewa Lake, 6 AM"
+  },
+  "preview": "previews/travel__polaroid.mp4",
+  "sounds": [
+   "tick",
+   "whoosh"
+  ]
+ },
+ {
+  "name": "budget_tracker",
+  "group": "travel",
+  "theme": "nepal_sunrise",
+  "seconds": 3.0,
+  "desc": "Trip spend counts up against a budget bar.",
+  "params": {
+   "spent": 18400,
+   "budget": 25000,
+   "currency": "Rs",
+   "label": "SPENT SO FAR"
+  },
+  "preview": "previews/travel__budget_tracker.mp4",
+  "sounds": [
+   "ding",
+   "riser"
+  ]
+ },
+ {
+  "name": "local_word",
+  "group": "travel",
+  "theme": "nepal_sunrise",
+  "seconds": 3.4,
+  "desc": "Learn-a-word card: word, how to say it, what it means.",
+  "params": {
+   "word": "Namaste",
+   "say": "nuh-mus-tay",
+   "means": "hello, I bow to you",
+   "lang": "NEPALI"
+  },
+  "preview": "previews/travel__local_word.mp4",
+  "sounds": [
+   "ding",
+   "swipe"
+  ]
+ },
+ {
+  "name": "altitude_meter",
+  "group": "travel",
+  "theme": "travel_postcard",
+  "seconds": 3.2,
+  "desc": "Vertical altitude gauge climbs with a metre count (treks, hikes).",
+  "params": {
+   "metres": 4130,
+   "place": "Annapurna Base Camp"
+  },
+  "preview": "previews/travel__altitude_meter.mp4",
+  "sounds": [
+   "ding",
+   "riser"
+  ]
+ },
+ {
+  "name": "notification",
+  "group": "business",
+  "theme": "clean_minimal",
+  "seconds": 2.8,
+  "desc": "Phone-style notification slides down from the top.",
+  "params": {
+   "app": "1% BETTER",
+   "title": "New milestone",
+   "body": "You posted 30 days in a row",
+   "time": "now"
+  },
+  "preview": "previews/business__notification.mp4",
+  "sounds": [
+   "ding"
+  ]
+ },
+ {
+  "name": "poll_card",
+  "group": "business",
+  "theme": "ai_business",
+  "seconds": 3.4,
+  "desc": "Two-option poll; bars fill to the percentages.",
+  "params": {
+   "q": "Morning or night workouts?",
+   "a": [
+    "MORNING",
+    64
+   ],
+   "b": [
+    "NIGHT",
+    36
+   ]
+  },
+  "preview": "previews/business__poll_card.mp4",
+  "sounds": [
+   "pop",
+   "riser"
+  ]
+ },
+ {
+  "name": "price_tag",
+  "group": "business",
+  "theme": "nepal_sunrise",
+  "seconds": 2.8,
+  "desc": "Swinging price tag with a sale strike and the new price.",
+  "params": {
+   "old": "$20",
+   "new": "FREE",
+   "label": "MY EDIT KIT"
+  },
+  "preview": "previews/business__price_tag.mp4",
+  "sounds": [
+   "impact",
+   "swipe",
+   "whoosh"
+  ]
+ },
+ {
+  "name": "tool_stack",
+  "group": "business",
+  "theme": "ai_business",
+  "seconds": 3.0,
+  "desc": "App-style tiles pop in a row with names (your tool stack).",
+  "params": {
+   "tools": [
+    [
+     "CL",
+     "Claude"
+    ],
+    [
+     "FF",
+     "ffmpeg"
+    ],
+    [
+     "DR",
+     "Resolve"
+    ],
+    [
+     "YT",
+     "YouTube"
+    ]
+   ]
+  },
+  "preview": "previews/business__tool_stack.mp4",
+  "sounds": [
+   "pop"
+  ]
+ },
+ {
+  "name": "part_two",
+  "group": "outro",
+  "theme": "gym_iron",
+  "seconds": 2.6,
+  "desc": "'PART 2' card with a pulsing arrow to tease the next video.",
+  "params": {
+   "line": "PART 2",
+   "sub": "tomorrow, same time"
+  },
+  "preview": "previews/outro__part_two.mp4",
+  "sounds": [
+   "impact",
+   "swipe"
+  ]
+ },
+ {
+  "name": "watch_again",
+  "group": "outro",
+  "theme": "clean_minimal",
+  "seconds": 2.4,
+  "desc": "Circular replay arrow spins with 'watch it again'.",
+  "params": {
+   "line": "watch it again"
+  },
+  "preview": "previews/outro__watch_again.mp4",
+  "sounds": [
+   "whoosh"
+  ]
+ }
+]

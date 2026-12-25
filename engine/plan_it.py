@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Plan it helpers (cheap pre-production analysis; never transcribes or watches whole videos).
   plan_it.py scan INBOX_DIR WORK_DIR   -> WORK/00_sheets/<clip>.jpg (max 24 frames each) + WORK/PLAN_inventory.md (ffprobe table)
-  plan_it.py pdf PLAN.md               -> PLAN.pdf next to it (for the creator's phone; Claude reads the .md)"""
-import html, json, os, re, subprocess, sys
+  plan_it.py pdf PLAN.md               -> PLAN.pdf next to it (easy to read on a phone)"""
+import html, json, os, re, shutil, subprocess, sys
+
+# Prefer the full ffmpeg build (drawtext/libass) when it is installed; the plain Homebrew one lacks them.
+for _d in ("/usr/local/opt/ffmpeg-full/bin", "/opt/homebrew/opt/ffmpeg-full/bin"):
+    if os.path.isdir(_d):
+        os.environ["PATH"] = _d + os.pathsep + os.environ.get("PATH", "")
 
 FF = "ffmpeg"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = next((c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", shutil.which("google-chrome"), shutil.which("chromium"))
+               if c and os.path.exists(c)), "google-chrome")
 VID = (".mp4", ".mov", ".m4v", ".mkv")
 
 

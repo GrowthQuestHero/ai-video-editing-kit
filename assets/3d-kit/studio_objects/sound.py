@@ -3,7 +3,7 @@
 import json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
-HERE = Path(__file__).resolve().parent; KIT = next(p for p in (HERE.parent, Path(os.environ.get('KIT', '/')), Path('/mnt/project-files/ASSETS/library/3D_TEMPLATES')) if (p / '5_sounds/mix.py').exists())
+HERE = Path(__file__).resolve().parent; KIT = next(p for p in (HERE.parent, Path(os.environ.get('KIT', '/'))) if (p / '5_sounds/mix.py').exists())
 sys.path[:0] = [str(KIT / '5_sounds'), str(KIT / 'engine')]
 import mix as mixer
 ep = Path(sys.argv[1]).resolve(); s = json.loads((ep / 'story.json').read_text()); tl = json.loads((ep / 'timeline.json').read_text()); W = [w for x in tl['shots'] for w in x['words']]; norm = lambda x: re.sub(r"[^\w']", '', x.lower())

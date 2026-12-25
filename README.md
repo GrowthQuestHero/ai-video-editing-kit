@@ -1,40 +1,38 @@
 # AI Video Editing Kit
 
-Scripts, graphics and 3D pop-ups for editing videos with an AI assistant such as Claude. The assistant plans the edit in small JSON files, and the scripts cut, animate, mix and check the video on your own computer. Free to use, also for paid work.
+Free 3D pop-ups, 58 animations and scripts for editing videos with an AI assistant such as Claude. The assistant plans the edit, the scripts cut, animate, mix and check the video on your own computer. Free to use, also for paid work.
 
 ![Some of the 3D pop-ups](assets/preview.jpg)
 
-## Just want the pop-ups?
+**To download everything:** click the green **Code** button at the top of this page, then **Download ZIP**.
 
-Open [assets/popups](assets/popups). Each one is a PNG with a see-through background and a MOV that moves. Drop them into CapCut, Premiere Pro, DaVinci Resolve or any other editor.
+## What do you want to do?
 
-## What is inside
-
-| Folder | What it is |
+| I want to | Go to |
 | --- | --- |
-| `assets/popups` | 35 3D pop-ups: gym exercises, arrows, faces, signs |
-| `assets/3d-kit` | A small 3D set for explainer Shorts: a man, scenes, a red arrow, captions, sounds, covers. It has its own README |
-| `assets/other` | A birthday clip, two phones with AI faces, a label, a ruler, a glowing frame |
-| `engine` | `mmv.py`: transcript, cut, beat plan, look test, motion, sound, final video and checks |
-| `graphics` | The code that draws captions, number cards, checklists and chapter cards |
-| `revoice` | Puts a new voiceover on a finished video (Mac only) |
-| `popup-source` | The Blender scripts behind the pop-ups |
-| `guides` | How the seven jobs work and what the JSON files look like |
+| put 3D pop-ups in my video | [assets/popups](assets/popups): 35 pop-ups, each as a PNG and as a moving MOV with a see-through background. They work in CapCut, Premiere Pro, DaVinci Resolve and others |
+| turn one talking video into a reel | [reel-kit](reel-kit): one command cuts the silence and adds captions, zooms and sounds. Comes with 58 animations and 6 themes |
+| edit a bigger video with an AI assistant | `engine` and [guides/JOBS.md](guides/JOBS.md): transcript, cut, plan, look test, motion, sound, final video and checks |
+| make a 3D explainer Short | [assets/3d-kit](assets/3d-kit): a man, scenes, a red arrow, captions, sounds and covers |
+| put a new voice on a finished video | [revoice](revoice/HOW_TO.md) (Mac only) |
+| edit better | [guides/EDITING_RULES.md](guides/EDITING_RULES.md): one page of rules, learned from real edits |
+
+Also here: `graphics` (the code for captions, number cards, checklists and chapter cards), `popup-source` (the Blender scripts behind the pop-ups) and `assets/other` (a birthday clip, two phones with AI faces, a label, a ruler, a glowing frame).
 
 ## Set up the engine
 
-Tested on a Mac only. You need Python 3.9 or newer and ffmpeg.
+You need Python 3.9 or newer and ffmpeg with text support. On a Mac:
 
-    brew install ffmpeg whisper-cpp
+    brew install ffmpeg-full whisper-cpp
     python3 -m venv .venv && source .venv/bin/activate
     pip install numpy pillow
     mkdir -p models && curl -L -o models/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
 
-Run `source .venv/bin/activate` again whenever you open a new terminal. The last line gets the speech model (about 470 MB). You need it only for videos where you talk.
+On Ubuntu use `sudo apt install ffmpeg` in the first line and build [whisper.cpp](https://github.com/ggml-org/whisper.cpp) yourself. Whisper and its model (about 470 MB) are only needed for videos where you talk. Run `source .venv/bin/activate` again whenever you open a new terminal.
 
 Test it. This makes its own sample clips and runs all seven jobs in a few minutes:
 
-    zsh tests/run_test.sh
+    bash tests/run_test.sh
 
 ## Make a video
 
@@ -54,7 +52,7 @@ By hand it looks like this:
 
 - Nothing is uploaded. Everything runs on your computer.
 - Always watch the finished video yourself. The checks find black frames, wrong loudness and graphics over a face, but not a bad story.
-- The pop-up scripts need Blender's Python package (`bpy`) and scikit-image. `revoice` and `popup-source` were not tested again after they moved into this kit.
+- Tested: the engine on a Mac and on Linux, the reel kit and the 3D set on Linux. Not tested: Windows, and `revoice` and `popup-source` after they moved into this kit. `popup-source` needs Blender's Python package (`bpy`) and scikit-image.
 
 ## Licence
 

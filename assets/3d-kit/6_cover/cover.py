@@ -56,7 +56,7 @@ def cover(hero, hero_meta, close, close_meta, arrow, words, out, zoom=1.0, spin=
 
 
 def fit(src, out):
-    """a finished picture inside the safe box, like the creator's cover-FIXED-2.jpg"""
+    """a finished picture inside the safe box, for a cover that sits too close to the edge"""
     s = Image.open(src).convert('RGB'); k = max(1080 / s.width, 1920 / s.height); b = s.resize((round(s.width * k / 4), round(s.height * k / 4)), Image.LANCZOS); x, y = (b.width - 270) // 2, (b.height - 480) // 2
     b = b.crop((x, y, x + 270, y + 480)).filter(ImageFilter.GaussianBlur(9)).resize((1080, 1920), Image.BICUBIC); b = ImageChops.multiply(b, Image.new('RGB', b.size, (120, 120, 120)))
     z = min(732 / s.width, 1300 / s.height); p = s.resize((round(s.width * z), round(s.height * z)), Image.LANCZOS); x, y = (1080 - p.width) // 2, 210 + (1300 - p.height) // 2

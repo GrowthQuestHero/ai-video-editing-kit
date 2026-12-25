@@ -1,6 +1,6 @@
 """Voice for a FAST 3D Short, plus the exact time of every word.
 Default voice: Kokoro am_michael, the one from the gas pump Short (free, runs offline, Apache 2.0).
-If story.json has "recording": "file.m4a", the creator's own reading is used instead; the AI voice then only serves to find the words.
+If story.json has "recording": "file.m4a", your own reading is used instead; the AI voice then only serves to find the words.
 The script is read word for word. Pauses are shortened, words never."""
 import re, subprocess, sys, wave
 from pathlib import Path
@@ -23,7 +23,7 @@ def lines_of(script): return [l for l in re.split(r'(?<=[.!?…।])["”’\')]
 class Speaker:
     def __init__(self, voice='am_michael', lang='en-us'):
         try: from kokoro_onnx import Kokoro
-        except ImportError: sys.exit('The AI voice is not installed here. Cloud: run engine/setup_cloud.sh. Mac: use a recording ("recording" in story.json) or run FAST 3D in the Claude project.')
+        except ImportError: sys.exit('The AI voice is not installed here. Linux: run engine/setup_cloud.sh. Mac: use a recording ("recording" in story.json).')
         d = next((d for d in MODEL if (d / 'kokoro-v1.0-timed.onnx').exists()), None)
         if not d: sys.exit('Voice model missing: run engine/setup_cloud.sh')
         self.k = Kokoro(str(d / 'kokoro-v1.0-timed.onnx'), str(d / 'voices-v1.0.bin')); self.voice, self.lang = voice, lang
@@ -126,7 +126,7 @@ def feats(y):
 
 
 def align(ref, words, rec):
-    """Find the words of `rec` (the creator's recording) by stretching the AI reading onto it (dynamic time warping)."""
+    """Find the words of `rec` (your recording) by stretching the AI reading onto it (dynamic time warping)."""
     A, B = feats(ref), feats(rec); n, m = len(A), len(B); A /= np.linalg.norm(A, axis=1, keepdims=True) + 1e-6; B /= np.linalg.norm(B, axis=1, keepdims=True) + 1e-6
     C = 1 - A @ B.T; quiet = level(rec); quiet = np.pad(quiet, (0, max(0, m - len(quiet))))[:m] < hush(quiet); C[:, quiet] = np.minimum(C[:, quiet], .55)
     stay = np.where(quiet[None, :], .17, C + .12); D = np.full((n + 1, m + 1), 1e9, np.float32); D[0, 0] = 0; D[0, 1:] = np.cumsum(np.where(quiet, .02, .6)); bt = np.zeros((n + 1, m + 1), np.uint8)

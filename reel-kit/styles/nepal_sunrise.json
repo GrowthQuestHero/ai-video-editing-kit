@@ -1,0 +1,78 @@
+{
+  "name": "nepal_sunrise",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "focus_x": 0.5,
+  "focus_y": 0.4,
+  "zoom_pattern": [
+    1.0,
+    1.12
+  ],
+  "loudness": {
+    "I": -14,
+    "TP": -1.5,
+    "LRA": 11
+  },
+  "cut": {
+    "min_silence": 0.3,
+    "min_speech": 0.15,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "merge_gap": 0.1,
+    "threshold_db": null,
+    "phrase_gap": 0.45,
+    "retake_lookahead": 3,
+    "retake_similarity": 0.6
+  },
+  "sfx": {
+    "on_zoom_change": {
+      "sound": "whoosh",
+      "gain_db": -24,
+      "offset": -0.22
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "font": "Lato",
+    "size": 90,
+    "color": "#FFFFFF",
+    "highlight": "#FFB703",
+    "outline_color": "#000000",
+    "outline": 6,
+    "shadow": 3,
+    "margin_v": 560,
+    "max_words": 3,
+    "uppercase": true,
+    "weight": 900
+  },
+  "description": "Crimson and saffron from home, with warm cream cards.",
+  "palette": {
+    "bg1": "#2B0A10",
+    "bg2": "#B5283B",
+    "text": "#FFFFFF",
+    "primary": "#DC143C",
+    "accent": "#FFB703",
+    "card": "#FFF3E0",
+    "card_text": "#2B0A10",
+    "dark": "#2B0A10"
+  },
+  "fonts": {
+    "title": {
+      "name": "Lato",
+      "weight": 900
+    },
+    "body": {
+      "name": "Poppins",
+      "weight": 500
+    },
+    "mono": {
+      "name": "Noto Sans Mono",
+      "weight": 700
+    },
+    "script": {
+      "name": "Lora",
+      "weight": 600
+    }
+  }
+}

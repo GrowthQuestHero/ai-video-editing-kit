@@ -1,5 +1,5 @@
 """Final pictures, 1080x1920 at 30 fps. Pictures that already exist are kept, so it can be started again."""
-import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # where 3D_TEMPLATES was copied to
+import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # the 3d-kit folder
 import sys;sys.path.insert(0,KIT+'/engine');import fast3d as F,time
 from pathlib import Path
 EP=Path(__file__).resolve().parent;tl=F.load(EP,'timeline.json');n=int(round(tl['end']*30));D=EP/'frames';D.mkdir(exist_ok=True);t0=time.time()

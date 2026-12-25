@@ -1,6 +1,6 @@
 """cover-FIXED.jpg for the pressure cooker Short. Layers from film.js (kitchen, man, cooker in cutaway), put together here.
 Words, face, arrow, cooker and steam sit inside x 174-906, y 220-1440. Only kitchen, shirt and handle go outside."""
-import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # where 3D_TEMPLATES was copied to
+import os;KIT=os.environ.get('KIT',os.path.expanduser('~/k'))   # the 3d-kit folder
 import json, math
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont

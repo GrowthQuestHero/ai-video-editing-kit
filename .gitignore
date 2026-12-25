@@ -11,3 +11,8 @@ __pycache__/
 /revoice/look
 node_modules/
 .venv/
+/reel-kit/jobs/
+/reel-kit/test/
+/reel-kit/models/
+/reel-kit/assets/backgrounds/
+/reel-kit/previews/_work/
